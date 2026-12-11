@@ -70,7 +70,7 @@ class ServoMotor:
         self.max_w = max_w  #The maximum pulse width that servo motor can have
         self.period = period #Define how much time would take to increase or decrease angle
         self.time_before = 0 #It's the time before the angle have been increased, used to reference, in seconds
-        self.duty = self.frequency * self.min_w #Stores the duty of the signal
+        self.duty = int(self.frequency * self.min_w) #Stores the duty of the signal
         self.pi = pi #Stores pi object
 
         self.pi.hardware_PWM(self.hardware_pin, self.frequency, self.duty)
